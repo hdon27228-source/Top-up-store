@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TOPUP HUB - Gaming Store</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b1020;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#151d32;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold;color:#55e6d2}
+.hero{text-align:center;padding:45px 18px;background:linear-gradient(135deg,#27205a,#102f43)}
+.hero h1{font-size:36px;margin:10px}
+.hero p{color:#c7d2e8}
+.container{padding:20px;max-width:900px;margin:auto}
+h2{margin-top:30px}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.card{background:#19243d;border:1px solid #34415e;border-radius:17px;padding:20px;text-align:center}
+.gameicon{font-size:48px}
+.card h3{margin:12px 0}
+button{background:#795cff;color:white;border:0;border-radius:10px;padding:12px 18px;font-weight:bold;cursor:pointer}
+.packages{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pack{background:#19243d;padding:17px;border-radius:12px;text-align:center}
+input,select{width:100%;padding:13px;margin:9px 0;background:#101a2e;border:1px solid #465477;border-radius:9px;color:white}
+.order{background:#19243d;padding:20px;border-radius:15px;margin-top:25px}
+.note{color:#b6c4dc;font-size:13px;line-height:1.6}
+footer{text-align:center;padding:25px;color:#9caac2}
+@media(max-width:480px){.games,.packages{grid-template-columns:1fr}.hero h1{font-size:29px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">⚡ TOPUP HUB</div>
+<div>GAMING STORE</div>
+</header>
+
+<section class="hero">
+<h1>LEVEL UP YOUR GAME!</h1>
+<p>Fast • Simple • Gaming Top-Up</p>
+<button onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">SHOP NOW</button>
+</section>
+
+<main class="container">
+<h2>🎮 SELECT YOUR GAME</h2>
+<div class="games" id="games">
+<div class="card">
+<div class="gameicon">💎</div>
+<h3>Free Fire</h3>
+<p>Diamond Top-Up</p>
+<button onclick="chooseGame('Free Fire')">SELECT GAME</button>
+</div>
+<div class="card">
+<div class="gameicon">🪖</div>
+<h3>PUBG Mobile</h3>
+<p>UC Top-Up</p>
+<button onclick="chooseGame('PUBG Mobile')">SELECT GAME</button>
+</div>
+</div>
+
+<section class="order" id="order">
+<h2>🛒 PLACE YOUR ORDER</h2>
+<label>Select Game</label>
+<select id="game">
+<option>Free Fire</option>
+<option>PUBG Mobile</option>
+</select>
+
+<label>Select Package</label>
+<select id="package">
+<option>Small Pack</option>
+<option>Medium Pack</option>
+<option>Large Pack</option>
+</select>
+
+<label>Player ID</label>
+<input id="player" placeholder="Enter your Player ID">
+
+<button onclick="demoOrder()">CONTINUE</button>
+<p id="message" class="note"></p>
+</section>
+
+<p class="note">यह शुरुआती डेमो है। यहाँ कोई असली ऑर्डर या पेमेंट नहीं होता। केवल अधिकृत गेम टॉप-अप सेवाएँ ही उपलब्ध कराएँ। कभी भी ग्राहक का पासवर्ड, OTP, CVV या UPI PIN न माँगें।</p>
+</main>
+
+<footer>© 2026 TOPUP HUB | Gaming Store</footer>
+
+<script>
+function chooseGame(name){
+document.getElementById('game').value=name;
+document.getElementById('order').scrollIntoView({behavior:'smooth'});
+}
+function demoOrder(){
+let id=document.getElementById('player').value.trim();
+if(!id){
+document.getElementById('message').textContent="कृपया Player ID भरें।";
+return;
+}
+document.getElementById('message').textContent="डेमो सफल! अभी वास्तविक ऑर्डर और पेमेंट सिस्टम जुड़ा नहीं है।";
+}
+</script>
+</body>
+</html>
